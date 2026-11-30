@@ -541,6 +541,52 @@
       line-height: 1.65;
     }
 
+    /* ─── Partners ("Products designed for and with") ───────────
+       Logo files go in assets/img/partners/ and render with .partner-logo:
+       one uniform height, greyscale, multiplied onto the parchment.
+       Organizations without a usable logo use a .partner-mark text wordmark. */
+    #partners {
+      background: var(--parchment);
+      padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem);
+    }
+    #partners .section-label { color: var(--flame-ink); }
+    #partners .section-heading { color: var(--ocean-twilight); margin-bottom: 1rem; }
+    .partner-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      border-block: 1px solid var(--line-strong);
+      padding-block: 1.25rem;
+    }
+    .partner-list li {
+      flex: 0 1 50%;
+      min-height: 4.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 0.75rem;
+      text-align: center;
+    }
+    @media (min-width: 640px) { .partner-list li { flex-basis: 33.333%; min-height: 5.5rem; } }
+    @media (min-width: 960px) { .partner-list li { flex-basis: 25%; } }
+    .partner-logo {
+      height: 40px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      filter: grayscale(1) contrast(1.1);
+      mix-blend-mode: multiply;
+      opacity: 0.8;
+    }
+    .partner-mark {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      line-height: 1.15;
+      color: var(--ink-soft);
+      max-width: 15ch;
+    }
+
     /* ─── Projects ───────────────────────────────────────────── */
     #projects {
       background: var(--parchment-deep);
@@ -947,6 +993,35 @@
           </div>
           <p class="hero-open">Open to lead product roles in civic tech and government services</p>
         </div>
+      </div>
+    </section>
+
+    <!-- ── Partners ───────────────────────────────────────────── -->
+    <section id="partners" aria-labelledby="partners-heading">
+      <div class="container">
+        <p class="section-label">Partners</p>
+        <div class="section-rule" aria-hidden="true"></div>
+        <h2 class="section-heading" id="partners-heading">Products designed for and with</h2>
+        <p class="section-intro">
+          State agencies, health plans, health systems, and industry partners I've built tools and programs alongside.
+        </p>
+        <!-- To use a logo, swap the span for:
+             <img class="partner-logo" src="assets/img/partners/NAME.svg" alt="ORGANIZATION NAME" /> -->
+        <ul class="partner-list">
+          <li><span class="partner-mark">Michigan Department of Health and Human Services</span></li>
+          <li><span class="partner-mark">Shipt</span></li>
+          <li><span class="partner-mark">Blue Cross Blue Shield of Michigan</span></li>
+          <li><span class="partner-mark" title="Michigan Collaborative for Type 2 Diabetes">MCT2D</span></li>
+          <li><span class="partner-mark">Upper Peninsula Health Plan</span></li>
+          <li><span class="partner-mark">Corewell Health</span></li>
+          <li><span class="partner-mark">Michigan Medicine</span></li>
+          <li><span class="partner-mark">Henry Ford Health</span></li>
+          <li><span class="partner-mark">Trinity Health</span></li>
+          <li><span class="partner-mark">Ascension Michigan</span></li>
+          <li><span class="partner-mark">Lilly</span></li>
+          <li><span class="partner-mark">Dexcom</span></li>
+          <li><span class="partner-mark">Abbott</span></li>
+        </ul>
       </div>
     </section>
 
