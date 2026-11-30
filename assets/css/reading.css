@@ -245,6 +245,7 @@
   color: var(--ocean-deep);
 }
 .pick-title cite { font-style: normal; }
+.pick-by cite { font-style: italic; }
 .pick-by {
   margin-top: 0.2rem;
   font-size: 0.95rem;
