@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://use.typekit.net" crossorigin />
   <link rel="stylesheet" href="https://use.typekit.net/ifl2jio.css" />
   <link rel="stylesheet" href="/assets/css/case-study.css" />
+  <script src="/assets/js/case-study-nav.js" defer></script>
 </head>
 <body>
 
@@ -22,9 +23,15 @@
     <nav class="cs-nav" aria-label="Main navigation">
       <div class="container">
         <a href="/" class="nav-brand">Noa Kim</a>
-        <a href="/#projects" class="nav-back">All work</a>
+        <div class="cs-nav-actions">
+          <a href="/#projects" class="nav-back">All work</a>
+          <button type="button" class="cs-menu-toggle" aria-controls="cs-sidebar" aria-expanded="false" hidden>Case studies</button>
+        </div>
       </div>
     </nav>
+    <!-- Left-hand case study switcher. The list lives in /assets/js/case-study-nav.js;
+         add new case studies there, not here. -->
+    <nav class="cs-sidebar" id="cs-sidebar" aria-label="Case studies"></nav>
   </header>
 
   <main id="main">
@@ -32,13 +39,33 @@
     <!-- ── Hero ──────────────────────────────────────────── -->
     <section class="cs-hero" aria-labelledby="cs-title">
       <div class="container">
-        <p class="cs-tag">Success story · Health IT</p>
+        <p class="cs-tag">Success story · Health IT · Michigan Collaborative for Type 2 Diabetes</p>
         <h1 id="cs-title">Making Diabetes Coverage Navigable for Michigan Care Teams</h1>
         <p class="cs-deck">We partnered with primary care practices across Michigan to turn a maze of prior authorization rules into Coverage Checker, a free tool that shows any care team member what a patient's plan covers and how to get it approved.</p>
-        <dl class="cs-meta">
-          <div><dt>Role</dt><dd>Informatics Design Lead · product, research &amp; design</dd></div>
-          <div><dt>Partner</dt><dd>Michigan Collaborative for Type 2 Diabetes, University of Michigan</dd></div>
-          <div><dt>Years</dt><dd>2021–present</dd></div>
+        <dl class="cs-details">
+          <div>
+            <dt>Role</dt>
+            <dd><strong>Informatics Design Lead</strong>Product, research &amp; design</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd><strong>2021–Present</strong>PDF guide Nov 2021 · interactive tool May 2024</dd>
+          </div>
+          <div>
+            <dt>Skills</dt>
+            <dd><ul>
+              <li>Product strategy</li>
+              <li>User research &amp; synthesis</li>
+              <li>Co-design with clinicians</li>
+              <li>Process mapping</li>
+              <li>Payer &amp; policy research</li>
+            </ul></dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd><span class="cs-todo">To confirm: tools</span></dd>
+            <!-- PLACEHOLDER (Noa): list 3–6 tools, e.g. the design, prototyping, and research tools behind the guide and site. -->
+          </div>
         </dl>
       </div>
       <div class="cs-hero-media">
