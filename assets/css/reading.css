@@ -255,6 +255,29 @@
   margin-top: 0.75rem;
   line-height: 1.7;
 }
+/* Pull quote inside a pick: hand-drawn feel, no box */
+.pick-quote {
+  margin-top: 1rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--pastel-petal);
+}
+.pick-quote p {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--ocean-deep);
+}
+.pick-quote footer {
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.pick-quote footer::before { content: '— '; }
+.pick-note cite { font-style: italic; }
+
 .pick-link {
   display: inline-block;
   margin-top: 0.75rem;
