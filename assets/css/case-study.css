@@ -36,6 +36,8 @@
   --blob-3: 63% 37% 52% 48% / 38% 62% 44% 56%;
   --font-serif: 'unpack', 'Helvetica Neue', Arial, sans-serif;
   --font-sans: 'atkinson-hyperlegible-next', system-ui, sans-serif;
+  /* Body and paragraph text. Nav, buttons and links keep --font-sans. */
+  --font-body: 'array-mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --font-mono: 'gravesend-sans', 'Helvetica Neue', Arial, sans-serif;
   --max-w: 1100px;
   --prose-w: 700px;
@@ -46,10 +48,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   color: var(--ink);
   background: var(--parchment);
-  line-height: 1.6;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; height: auto; display: block; }
