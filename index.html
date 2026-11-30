@@ -545,49 +545,80 @@
     }
 
     /* ─── Partners ("Products designed for and with") ───────────
-       Logo files go in assets/img/partners/ and render with .partner-logo:
-       one uniform height, greyscale, multiplied onto the parchment.
-       Organizations without a usable logo use a .partner-mark text wordmark. */
+       A slow logo slider. Logos live in assets/img/partners/ as one-colour
+       ink knockouts (transparent PNG). Organizations without a logo file use
+       a .partner-mark text wordmark. The rail holds the list twice so the
+       loop is seamless; the copy is aria-hidden. */
     #partners {
       background: var(--parchment);
       padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem);
     }
     #partners .section-label { color: var(--flame-ink); }
     #partners .section-heading { color: var(--ocean-twilight); margin-bottom: 1rem; }
+    .partner-slider {
+      position: relative;
+      border-block: 1px solid var(--line-strong);
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .partner-rail {
+      display: flex;
+      width: max-content;
+      animation: partner-scroll 70s linear infinite;
+    }
+    .partner-slider:hover .partner-rail,
+    .partner-slider:focus-within .partner-rail,
+    .partner-slider.is-paused .partner-rail { animation-play-state: paused; }
+    @keyframes partner-scroll { to { transform: translateX(-50%); } }
     .partner-list {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      border-block: 1px solid var(--line-strong);
-      padding-block: 1.25rem;
+      align-items: center;
     }
     .partner-list li {
-      flex: 0 1 50%;
-      min-height: 4.25rem;
+      flex: none;
+      height: clamp(6rem, 14vw, 8rem);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 0.75rem;
+      padding-inline: clamp(1.5rem, 3.5vw, 2.75rem);
       text-align: center;
     }
-    @media (min-width: 640px) { .partner-list li { flex-basis: 33.333%; min-height: 5.5rem; } }
-    @media (min-width: 960px) { .partner-list li { flex-basis: 25%; } }
     .partner-logo {
-      height: 40px;
+      height: clamp(30px, 5vw, 40px);
       width: auto;
-      max-width: 170px;
-      object-fit: contain;
-      filter: grayscale(1) contrast(1.1);
-      mix-blend-mode: multiply;
-      opacity: 0.8;
+      opacity: 0.85;
     }
+    /* Stacked and square logos read smaller at the same height */
+    .partner-logo--tall { height: clamp(46px, 7.5vw, 62px); }
     .partner-mark {
       font-family: var(--font-serif);
       font-size: clamp(1.05rem, 2.2vw, 1.3rem);
       line-height: 1.15;
       color: var(--ink-soft);
-      max-width: 15ch;
+      white-space: nowrap;
+    }
+    .partner-toggle {
+      margin-top: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      background: none;
+      border: 0;
+      padding: 0.25rem 0;
+      cursor: pointer;
+    }
+    .partner-toggle:hover { color: var(--flame-ink); }
+    /* No motion: show every partner at once in a wrapped row */
+    @media (prefers-reduced-motion: reduce) {
+      .partner-slider { -webkit-mask-image: none; mask-image: none; }
+      .partner-rail { animation: none; width: auto; }
+      .partner-list { flex-wrap: wrap; justify-content: center; }
+      .partner-list[aria-hidden="true"], .partner-toggle { display: none; }
     }
 
     /* ─── Projects ───────────────────────────────────────────── */
@@ -1009,23 +1040,53 @@
         <p class="section-intro">
           State agencies, health plans, health systems, and industry partners I've built tools and programs alongside.
         </p>
-        <!-- To use a logo, swap the span for:
-             <img class="partner-logo" src="assets/img/partners/NAME.svg" alt="ORGANIZATION NAME" /> -->
-        <ul class="partner-list">
-          <li><span class="partner-mark">Michigan Department of Health and Human Services</span></li>
-          <li><span class="partner-mark">Shipt</span></li>
-          <li><span class="partner-mark">Blue Cross Blue Shield of Michigan</span></li>
-          <li><span class="partner-mark" title="Michigan Collaborative for Type 2 Diabetes">MCT2D</span></li>
-          <li><span class="partner-mark">Upper Peninsula Health Plan</span></li>
-          <li><span class="partner-mark">Corewell Health</span></li>
-          <li><span class="partner-mark">Michigan Medicine</span></li>
-          <li><span class="partner-mark">Henry Ford Health</span></li>
-          <li><span class="partner-mark">Trinity Health</span></li>
-          <li><span class="partner-mark">Ascension Michigan</span></li>
-          <li><span class="partner-mark">Lilly</span></li>
-          <li><span class="partner-mark">Dexcom</span></li>
-          <li><span class="partner-mark">Abbott</span></li>
-        </ul>
+        <div class="partner-slider" id="partner-slider">
+          <div class="partner-rail">
+            <ul class="partner-list">
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/mdhhs.png" alt="Michigan Department of Health and Human Services" width="200" height="200" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/shipt.png" alt="Shipt" width="486" height="160" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/bcbsm.png" alt="Blue Cross Blue Shield of Michigan" width="709" height="160" /></li>
+              <li><span class="partner-mark" title="Michigan Collaborative for Type 2 Diabetes">MCT2D</span></li>
+              <li><img class="partner-logo" src="assets/img/partners/uphp.png" alt="Upper Peninsula Health Plan" width="625" height="160" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/corewell-health.png" alt="Corewell Health" width="501" height="160" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/michigan-medicine.png" alt="Michigan Medicine" width="320" height="200" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/henry-ford-health.png" alt="Henry Ford Health" width="272" height="160" /></li>
+              <li><span class="partner-mark">Trinity Health</span></li>
+              <li><span class="partner-mark">Ascension Michigan</span></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/lilly.png" alt="Lilly" width="351" height="160" /></li>
+              <li><span class="partner-mark">Dexcom</span></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/abbott.png" alt="Abbott" width="175" height="200" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/moms-meals.png" alt="Mom&#39;s Meals" width="261" height="200" /></li>
+            </ul>
+            <ul class="partner-list" aria-hidden="true">
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/mdhhs.png" alt="" width="200" height="200" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/shipt.png" alt="" width="486" height="160" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/bcbsm.png" alt="" width="709" height="160" /></li>
+              <li><span class="partner-mark" title="Michigan Collaborative for Type 2 Diabetes">MCT2D</span></li>
+              <li><img class="partner-logo" src="assets/img/partners/uphp.png" alt="" width="625" height="160" /></li>
+              <li><img class="partner-logo" src="assets/img/partners/corewell-health.png" alt="" width="501" height="160" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/michigan-medicine.png" alt="" width="320" height="200" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/henry-ford-health.png" alt="" width="272" height="160" /></li>
+              <li><span class="partner-mark">Trinity Health</span></li>
+              <li><span class="partner-mark">Ascension Michigan</span></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/lilly.png" alt="" width="351" height="160" /></li>
+              <li><span class="partner-mark">Dexcom</span></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/abbott.png" alt="" width="175" height="200" /></li>
+              <li><img class="partner-logo partner-logo--tall" src="assets/img/partners/moms-meals.png" alt="" width="261" height="200" /></li>
+            </ul>
+          </div>
+        </div>
+        <button type="button" class="partner-toggle" aria-controls="partner-slider">Pause logos</button>
+        <script>
+          (function () {
+            var btn = document.querySelector('.partner-toggle');
+            var slider = document.getElementById('partner-slider');
+            btn.addEventListener('click', function () {
+              var paused = slider.classList.toggle('is-paused');
+              btn.textContent = paused ? 'Play logos' : 'Pause logos';
+            });
+          })();
+        </script>
       </div>
     </section>
 
