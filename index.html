@@ -38,6 +38,8 @@
       --blob-3: 63% 37% 52% 48% / 38% 62% 44% 56%;
       --font-serif: 'unpack', 'Helvetica Neue', Arial, sans-serif;
       --font-sans: 'atkinson-hyperlegible-next', system-ui, sans-serif;
+      /* Body and paragraph text. Nav, buttons and links keep --font-sans. */
+      --font-body: 'array-mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
       --font-mono: 'gravesend-sans', 'Helvetica Neue', Arial, sans-serif;
       --max-w: 1100px;
       --nav-h: 64px;
@@ -46,10 +48,10 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
       color: var(--ink);
       background: var(--parchment);
-      line-height: 1.6;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
     img { max-width: 100%; display: block; }
@@ -699,13 +701,14 @@
       padding: 1.75rem 0;
     }
     @media (min-width: 768px) {
-      .principles-list li { grid-template-columns: 220px 1fr; }
+      .principles-list li { grid-template-columns: 260px 1fr; }
     }
     .principles-list h3 {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: clamp(1.8rem, 3.2vw, 2rem);
       font-weight: 400;
-      line-height: 1.15;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
       color: var(--ocean-twilight);
     }
     .principles-list h3::before {
