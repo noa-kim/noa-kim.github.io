@@ -11,8 +11,11 @@
      (featured image, pull quote, figure). Keep section ids matching the jump links.
   3. Images go in  case-studies/<slug>/img/  and are referenced as  img/filename.png
   4. Add a card for it in the Selected Work section of /index.html (see the comment there).
+  5. Add it to the left-hand case study list in /assets/js/case-study-nav.js
+     (one line: title, meta, slug). Every case study page picks it up automatically.
 
   Writing guide (aim for ~900–1,200 words total):
+  · Details (Role / Timeline / Skills / Tools): short, scannable. 3–6 skills and tools each.
   · Deck: one sentence starting with who you partnered with and what changed.
   · Impact: 2–3 headline results. Put the number in <strong>, then one line of context.
   · The challenge: ~200 words, present tense. Bold-frame the core question with .cs-lede.
@@ -37,6 +40,7 @@
   <link rel="preconnect" href="https://use.typekit.net" crossorigin />
   <link rel="stylesheet" href="https://use.typekit.net/ifl2jio.css" />
   <link rel="stylesheet" href="/assets/css/case-study.css" />
+  <script src="/assets/js/case-study-nav.js" defer></script>
 </head>
 <body>
 
@@ -47,9 +51,15 @@
     <nav class="cs-nav" aria-label="Main navigation">
       <div class="container">
         <a href="/" class="nav-brand">Noa Kim</a>
-        <a href="/#projects" class="nav-back">All work</a>
+        <div class="cs-nav-actions">
+          <a href="/#projects" class="nav-back">All work</a>
+          <button type="button" class="cs-menu-toggle" aria-controls="cs-sidebar" aria-expanded="false" hidden>Case studies</button>
+        </div>
       </div>
     </nav>
+    <!-- Left-hand case study switcher. The list lives in /assets/js/case-study-nav.js;
+         add new case studies there, not here. -->
+    <nav class="cs-sidebar" id="cs-sidebar" aria-label="Case studies"></nav>
   </header>
 
   <main id="main">
@@ -58,13 +68,36 @@
          No featured image? Add class "cs-hero-plain" to this section and delete .cs-hero-media. -->
     <section class="cs-hero" aria-labelledby="cs-title">
       <div class="container">
-        <p class="cs-tag">Case study · [Health IT]</p>
+        <p class="cs-tag">Case study · [Health IT] · [Partner organization]</p>
         <h1 id="cs-title">[Improving Something Specific for Someone Specific]</h1>
         <p class="cs-deck">[We partnered with … to … , so that … .]</p>
-        <dl class="cs-meta">
-          <div><dt>Role</dt><dd>[Product lead &amp; UX researcher]</dd></div>
-          <div><dt>Partner</dt><dd>[Michigan Medicine]</dd></div>
-          <div><dt>Years</dt><dd>[2021–present]</dd></div>
+        <!-- Project details. Keep all four. Unknown fact? Use <span class="cs-todo">To confirm: …</span>
+             and fill it in before publishing. -->
+        <dl class="cs-details">
+          <div>
+            <dt>Role</dt>
+            <dd><strong>[Job title]</strong>[What you owned, e.g. product, research &amp; design]</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd><strong>[2021–Present]</strong>[Key milestone, e.g. launched May 2024]</dd>
+          </div>
+          <div>
+            <dt>Skills</dt>
+            <dd><ul>
+              <li>[Skill]</li>
+              <li>[Skill]</li>
+              <li>[Skill]</li>
+            </ul></dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd><ul>
+              <li>[Tool]</li>
+              <li>[Tool]</li>
+              <li>[Tool]</li>
+            </ul></dd>
+          </div>
         </dl>
       </div>
       <div class="cs-hero-media">
