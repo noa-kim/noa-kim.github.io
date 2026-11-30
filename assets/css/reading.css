@@ -160,6 +160,7 @@
 /* ─── Groups inside a shelf (e.g. Goodreads feed, then hand picks) ── */
 .rd-shelf-body { min-width: 0; }
 .rd-group + .rd-group { margin-top: 2.5rem; }
+.rd-group[hidden] + .rd-group { margin-top: 0; }
 .rd-group-label {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -243,6 +244,8 @@
   line-height: 1.2;
   color: var(--ocean-deep);
 }
+.pick-title cite { font-style: normal; }
+.pick-by cite { font-style: italic; }
 .pick-by {
   margin-top: 0.2rem;
   font-size: 0.95rem;
