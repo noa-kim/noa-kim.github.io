@@ -530,6 +530,13 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 760px) {
   .cs-impact-list { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
 }
+/* Four results: <ul class="cs-impact-list cs-impact-list--four"> keeps them in one row or a 2 × 2 grid */
+@media (min-width: 760px) {
+  .cs-impact-list--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .cs-impact-list--four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+}
 .cs-impact-list li {
   margin: 0 !important;
   border-top: 1px solid var(--line-strong);
