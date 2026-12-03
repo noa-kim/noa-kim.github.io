@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<!--
+  WHAT I'M READING
+  ────────────────
+  How to edit this page (no build step, just HTML):
+
+  · Each pick is one <li class="pick"> … </li> block inside its section
+    (Books, Podcasts, Articles). Look for "COPY ME" below.
+  · To add a pick: copy a whole block, paste it at the TOP of its list
+    (newest first), and fill in the fields. Delete any line you don't need,
+    such as the link.
+  · To remove a pick: delete its whole <li> … </li> block.
+  · Blocks marked class="pick is-placeholder" show a "Placeholder" tag.
+    When you replace one with a real pick, delete "is-placeholder" from it.
+  · Two lists fill themselves once a day from Noa's public feeds, via the
+    GitHub Action in .github/workflows/sync-reading-feeds.yml:
+      Books → "On my nightstand" from the Goodreads currently-reading shelf
+              (between the GOODREADS markers). PAUSED: Goodreads ended public
+              RSS; see the note in the Books section to restore it.
+      Articles → the public Instapaper folder
+              (between the INSTAPAPER:START and INSTAPAPER:END markers)
+    Don't edit inside the markers; change the shelf or folder instead.
+    Hand-picked books and articles go outside the markers.
+  · A section with no picks can be deleted, along with its link in the
+    "On this page" list near the top.
+  · To preview locally, run  python3 -m http.server  from the repo root
+    and open http://localhost:8000/reading/
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What I'm Reading · Noa Kim</title>
+  <meta name="description" content="Books, podcasts and articles that have moved Noa Kim lately, shared by a former public librarian." />
+  <meta property="og:title" content="What I'm Reading · Noa Kim" />
+  <meta property="og:description" content="Books, podcasts and articles that have moved Noa Kim lately, shared by a former public librarian." />
+  <!-- Adobe Fonts kit: Unpack (display), Atkinson Hyperlegible Next (body), Gravesend Sans (labels) -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="stylesheet" href="https://use.typekit.net/ifl2jio.css" />
+  <link rel="stylesheet" href="/assets/css/case-study.css" />
+  <link rel="stylesheet" href="/assets/css/reading.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ── Nav ─────────────────────────────────────────────── -->
+  <header>
+    <nav class="cs-nav" aria-label="Main navigation">
+      <div class="container">
+        <a href="/" class="nav-brand">Noa Kim</a>
+        <ul class="rd-nav-links" role="list">
+          <li><a href="/#projects">Work</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/reading/" aria-current="page">Reading</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ── Intro ───────────────────────────────────────────
+         PLACEHOLDER INTRO: drafted from Noa's own words. Edit freely. -->
+    <section class="rd-hero" aria-labelledby="rd-title">
+      <div class="container">
+        <p class="cs-tag">Reading and listening</p>
+        <h1 id="rd-title">What I&rsquo;m Reading</h1>
+        <div class="rd-intro">
+          <p>Before I worked in product, I was a public librarian. The part of that work I loved most is still the part I care about most: connecting with each other through the ideas and stories that move us.</p>
+          <p>This is my shelf of recent picks. Books, podcasts and articles that changed how I think, or simply stayed with me. If one of them moves you too, I&rsquo;d love to hear about it.</p>
+        </div>
+        <nav class="rd-jump" aria-label="On this page">
+          <ul role="list">
+            <li><a href="#books">Books</a></li>
+            <li><a href="#podcasts">Podcasts</a></li>
+            <li><a href="#articles">Articles</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         BOOKS
+         ══════════════════════════════════════════════════════ -->
+    <section class="rd-shelf" id="books" aria-labelledby="books-heading">
+      <div class="container">
+        <header class="rd-shelf-head">
+          <h2 id="books-heading">Books</h2>
+        </header>
+        <div class="rd-shelf-body">
+
+        <!-- PAUSED (Nov 2026): Goodreads ended public RSS feeds, so this group is
+             hidden and the sync skips it. To bring it back, delete the word
+             "hidden" from the div below and set GOODREADS_ENABLED = True in
+             .github/scripts/sync_reading_feeds.py (and update GOODREADS_URL
+             if Goodreads offers a new feed).
+
+             Currently reading: everything between the two GOODREADS markers is
+             written by the "Sync reading feeds" GitHub Action each day, from
+             Noa's public Goodreads "currently reading" shelf. Edits inside the
+             markers will be overwritten; update the shelf on Goodreads instead.
+             When the shelf is empty, this group hides itself. -->
+        <div class="rd-group rd-group--feed" hidden>
+          <p class="rd-group-label">On my nightstand · <a href="https://www.goodreads.com/review/list/1278912?shelf=currently-reading">via Goodreads</a></p>
+          <ol class="rd-picks" role="list">
+          <!-- GOODREADS:START -->
+          <li class="pick pick--book pick--feed is-placeholder">
+            <p class="pick-meta"><span>Currently reading</span></p>
+            <h3 class="pick-title">[Your Goodreads currently-reading shelf appears here]</h3>
+            <p class="pick-by">[Author]</p>
+          </li>
+          <!-- GOODREADS:END -->
+          </ol>
+        </div>
+
+        <div class="rd-group">
+          <p class="rd-group-label">Books that moved me</p>
+        <ol class="rd-picks" role="list">
+
+          <!-- To add a book, copy this block, remove the comment markers around it,
+               paste it at the top of this list, and fill it in. Delete any line
+               you don't need (the date or the link).
+
+          <li class="pick">
+            <p class="pick-meta"><span class="pick-when">Month Year</span></p>
+            <h3 class="pick-title">Book title</h3>
+            <p class="pick-by">Author</p>
+            <p class="pick-note">One to three sentences on why this book moved you.</p>
+            <a class="pick-link" href="https://…">Find it</a>
+          </li>
+          -->
+
+          <li class="pick">
+            <h3 class="pick-title"><cite>Searches</cite></h3>
+            <p class="pick-by">Vauhini Vara</p>
+            <p class="pick-note">I was stunned by the way Vara plays with form. A tech journalist, creative writer and Seattleite, she creates a new genre that blends personal narrative, tech experimentation and something like auto-UX memoir (!!!). I was aghast and in love with the thoughtful way she played with and pushed the form.</p>
+            <a class="pick-link" href="https://www.penguinrandomhouse.com/books/745381/searches-by-vauhini-vara/">Find it</a>
+          </li>
+
+          <li class="pick">
+            <h3 class="pick-title"><cite>The Last Human Job</cite></h3>
+            <p class="pick-by">Allison Pugh</p>
+            <p class="pick-note">Incredibly readable for a book by a sociologist. It captures what makes human jobs human and why care between two people at work matters, through an intimate portrait of therapists, teachers and physicians.</p>
+          </li>
+
+        </ol>
+        </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         PODCASTS
+         ══════════════════════════════════════════════════════ -->
+    <section class="rd-shelf" id="podcasts" aria-labelledby="podcasts-heading">
+      <div class="container">
+        <header class="rd-shelf-head">
+          <h2 id="podcasts-heading">Podcasts</h2>
+        </header>
+        <ol class="rd-picks" role="list">
+
+          <!-- To add a podcast, copy this block, remove the comment markers around
+               it, paste it at the top of this list, and fill it in. Delete any
+               line you don't need (the date, the quote or the link).
+
+          <li class="pick">
+            <p class="pick-meta"><span class="pick-when">Month Year</span></p>
+            <h3 class="pick-title">Episode title</h3>
+            <p class="pick-by">Show name · Host or guest</p>
+            <p class="pick-note">Why it stayed with you.</p>
+            <blockquote class="pick-quote"><p>A line worth quoting.</p><footer>Speaker</footer></blockquote>
+            <a class="pick-link" href="https://…">Listen</a>
+          </li>
+          -->
+
+          <li class="pick">
+            <h3 class="pick-title">Is It a Relationship if No One&rsquo;s on the Other Side?</h3>
+            <p class="pick-by"><cite>The Ezra Klein Show</cite> · with Sherry Turkle</p>
+            <p class="pick-note">Dr. Turkle is an expert in intimacy between humans and machines, and this is a conversation about her newest book, <cite>Artificial Intimacy</cite>.</p>
+            <blockquote class="pick-quote">
+              <p>&ldquo;I think [AI chatbots have] been appealing to people because there is something useful to them in something that is smart enough to respond but dumb enough to listen. And to listen nonjudgmentally.&rdquo;</p>
+              <footer>Ezra Klein</footer>
+            </blockquote>
+            <a class="pick-link" href="https://www.nytimes.com/2026/10/14/opinion/ezra-klein-podcast-sherry-turkle.html?unlocked_article_code=1.IlE.ZZQ5.fP_NTUiPvi5k">Listen</a>
+          </li>
+
+          <li class="pick">
+            <h3 class="pick-title">Ezra Klein with James Talarico</h3>
+            <p class="pick-by"><cite>The Ezra Klein Show</cite></p>
+            <p class="pick-note">I wouldn&rsquo;t normally recommend two episodes in a row from the same podcast, but I&rsquo;ve listened to this one at least three times now. I return to it; that is how much it moved me. The first time I listened to their conversation, Metro Surge in my city, Minneapolis, was inescapable. I heard Talarico&rsquo;s words, cried, listened to them again, and cried more.</p>
+            <blockquote class="pick-quote">
+              <p>&ldquo;We spend so much time looking for God out there that we miss God in the person sitting right next to us, in that neighbor who bears the divine image. In the face of a neighbor, we glimpse the face of God.&rdquo;</p>
+              <footer>James Talarico</footer>
+            </blockquote>
+            <a class="pick-link" href="https://www.nytimes.com/2026/01/13/opinion/ezra-klein-podcast-james-talarico.html">Listen</a>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         ARTICLES
+         ══════════════════════════════════════════════════════ -->
+    <section class="rd-shelf" id="articles" aria-labelledby="articles-heading">
+      <div class="container">
+        <header class="rd-shelf-head">
+          <h2 id="articles-heading">Articles</h2>
+          <p class="rd-shelf-note">My picks, then what I&rsquo;ve saved to <a href="https://www.instapaper.com/">Instapaper</a>, refreshed daily.</p>
+        </header>
+        <ol class="rd-picks" role="list">
+
+          <!-- Hand-picked articles go here, above the Instapaper list.
+               To add one, copy this block, remove the comment markers around it,
+               and fill it in:
+
+          <li class="pick">
+            <p class="pick-meta"><span class="pick-when">Month Year</span></p>
+            <h3 class="pick-title">Article title</h3>
+            <p class="pick-by">Author · Publication</p>
+            <p class="pick-note">Why it moved you.</p>
+            <a class="pick-link" href="https://…">Read</a>
+          </li>
+          -->
+
+          <li class="pick">
+            <p class="pick-meta"><span>Paper</span><span>Must read</span></p>
+            <h3 class="pick-title">A New CMS Payment Model for AI-Delivered Behavioral Health Care</h3>
+            <p class="pick-by"><cite>JAMA Psychiatry</cite></p>
+            <p class="pick-note">A paper I haven&rsquo;t been able to stop thinking about. It predicts devastating changes to behavioral health reimbursement under the new voluntary CMS ACCESS model for 2026, where payment for care like therapy for depression and anxiety moves from fee-for-service, paid for each session, to a cap of about $15 per month, paid annually, with substantial benefit to digital health providers. For me, this is a must read.</p>
+            <a class="pick-link" href="https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2850580">Read</a>
+          </li>
+
+          <!-- Everything between the two INSTAPAPER markers is written by the
+               "Sync reading feeds" GitHub Action each day, from Noa's
+               public Instapaper folder. Edits made inside the markers will be
+               overwritten; change what's saved in Instapaper instead. -->
+          <!-- INSTAPAPER:START -->
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Inside Uniqlo’s Quest for Global Dominance | The New Yorker</h3>
+            <p class="pick-by">newyorker.com</p>
+            <p class="pick-note">Annals of Fashion The brand conceives of itself as a distribution system for utopian values as much as a clothing company. Can it become the world’s biggest…</p>
+            <a class="pick-link" href="https://www.newyorker.com/magazine/2025/09/22/inside-uniqlos-quest-for-global-dominance">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">They Let Me Have My Treatment, Then They Built a Better Denial</h3>
+            <p class="pick-by">sallynix.substack.com</p>
+            <p class="pick-note">I’ve been considering doing a series on what happens with complex patients in a new year. I kept thinking about how I wanted to approach this, and the material…</p>
+            <a class="pick-link" href="https://sallynix.substack.com/p/they-let-me-have-my-treatment-then?utm_campaign=post&amp;utm_medium=web">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Digital Health Tools and Technologies: An Overview of CMS’ Recent Efforts to Expand Their Use in Medicare | KFF</h3>
+            <p class="pick-by">kff.org</p>
+            <p class="pick-note">Digital Health Tools and Technologies: An Overview of CMS’ Recent Efforts to Expand Their Use in Medicare Authors: Nancy Ochieng, Juliette Cubanski, and Tricia…</p>
+            <a class="pick-link" href="https://www.kff.org/medicare/digital-health-tools-and-technologies-an-overview-of-cms-recent-efforts-to-expand-their-use-in-medicare/">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Time to protect physicians from moral injury in healthcare system</h3>
+            <p class="pick-by">ama-assn.org</p>
+            <p class="pick-note">Beyond burnout, physicians are experiencing a phenomenon called “moral injury” and the AMA House of Delegates says it is time to recognize the threat it poses…</p>
+            <a class="pick-link" href="https://www.ama-assn.org/practice-management/physician-health/time-protect-physicians-moral-injury-healthcare-system">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Delayed Cancer Treatment. Missed Medication. How a Popular Insurance Plan’s Use of Prior Authorization Hurt Patients.</h3>
+            <p class="pick-by">propublica.org</p>
+            <p class="pick-note">These highlights were written by the reporters and editors who worked on this story. Felicia tried everything she could think of to get her insurer to cover the…</p>
+            <a class="pick-link" href="https://www.propublica.org/article/ambetter-prior-authorization-denials">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">It’s the Paperwork, Not the Work, Causing Enrollees To Lose Medicaid in Nebraska - KFF Health News</h3>
+            <p class="pick-by">kffhealthnews.org</p>
+            <p class="pick-note">When Nebraska chose to implement Medicaid work requirements eight months before it was called for under President Donald Trump’s sweeping 2025 budget law, many…</p>
+            <a class="pick-link" href="https://kffhealthnews.org/health-care-costs/medicaid-work-requirements-new-rules-coverage-dropped-nebraska-rollout/">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">I was a Theranos whistleblower. In ‘You Can See Everything,’ Elizabeth Holmes is still lying</h3>
+            <p class="pick-by">statnews.com</p>
+            <p class="pick-note">This essay contains spoilers for “You Can See Everything,” Nathan Fielder’s new film about Theranos founder Elizabeth Holmes. “You Can See Everything” is a…</p>
+            <a class="pick-link" href="https://www.statnews.com/2026/10/19/elizabeth-holmes-theranos-whistleblower-tyler-shultz-insider-review/">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Imagine Every AI Agent on Earth Buying the Same Cheap Paper Towels</h3>
+            <p class="pick-by">theatlantic.com</p>
+            <p class="pick-note">Close your eyes, and imagine a frictionless day. You wake up to a notification that a grocery-store employee will deliver all of the ingredients for the three…</p>
+            <a class="pick-link" href="https://www.theatlantic.com/technology/2026/10/ai-agent-chaos-e-commerce/689010/">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">November 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">don&#x27;t take the bait</h3>
+            <p class="pick-by">jasmi.news</p>
+            <p class="pick-note">There’s a new generation of AI companies for whom distribution is the product. They embrace vice signaling, plastering streets and feeds with ads that say “Stop…</p>
+            <a class="pick-link" href="https://jasmi.news/p/bait">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">June 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Study: Practice Management Companies — Psychotherapy Action Network</h3>
+            <p class="pick-by">psian.org</p>
+            <p class="pick-note">The Business of Psychotherapy Practice Management Companies New Research Reveals Therapists’ Concerns About Corporate Practice Management Companies Linda…</p>
+            <a class="pick-link" href="https://www.psian.org/practice-management-companies">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">June 2026</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Building the Moral Infrastructure of Mental Health AI</h3>
+            <p class="pick-by">datasociety.net</p>
+            <p class="pick-note">Data &amp; Society Newsletter Sign Up English Spanish About Us Data &amp; Society believes that technology policy must be grounded in research, account for tech’s…</p>
+            <a class="pick-link" href="https://datasociety.net/points/building-the-moral-infrastructure-of-mental-health-ai/">Read</a>
+          </li>
+
+          <li class="pick pick--feed">
+            <p class="pick-meta"><span class="pick-when">January 2025</span><span>Saved on Instapaper</span></p>
+            <h3 class="pick-title">Hybrid Work: How Leaders Build In-Person Moments That Matter | Brian Elliott</h3>
+            <p class="pick-by">sloanreview.mit.edu</p>
+            <p class="pick-note">Column Our expert columnists offer opinion and analysis on important issues facing modern businesses and managers. More in this series Carolyn…</p>
+            <a class="pick-link" href="https://sloanreview.mit.edu/article/hybrid-work-how-leaders-build-in-person-moments-that-matter/">Read</a>
+          </li>
+          <!-- INSTAPAPER:END -->
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ── Invitation ──────────────────────────────────────── -->
+    <section class="rd-invite" aria-labelledby="rd-invite-heading">
+      <div class="container">
+        <h2 id="rd-invite-heading">Have something I should read?</h2>
+        <p>Send it my way at <a href="mailto:hifromnoa@gmail.com">hifromnoa@gmail.com</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ──────────────────────────────────────────── -->
+  <footer class="cs-footer">
+    <div class="container">
+      <span>Noa Kim · 2026</span>
+      <span>Built 4 u! By me + Claude ;)</span>
+    </div>
+  </footer>
+
+</body>
+</html>
