@@ -10,7 +10,7 @@
 (function () {
   var CASE_STUDIES = [
     { title: 'Coverage Checker', meta: 'Health IT · 2021–Present', slug: 'coverage-checker' },
-    { title: 'Patient impact stories', meta: 'Patient leadership · 2023–Present', slug: 'patient-stories' },
+    { title: 'Patient impact stories', meta: 'Patient leadership · Ongoing', slug: 'patient-stories' },
     { title: 'State prevention partnership', meta: 'Public health · 2022–Present', slug: null },
     { title: 'In-house design & engineering team', meta: 'Team building · 2021–Present', slug: null },
     { title: 'Medical journal modernization', meta: 'Engagement · 2019–2021', slug: null }
